@@ -108,6 +108,7 @@ def print_menu():
     print("  6. 删除事项")
     print("  7. 查看统计")
     print("  8. 搜索待办事项")
+    print("  9. 编辑事项")
     print("  0. 退出")
     print("=" * 40)
 
@@ -129,7 +130,7 @@ def main():
 
     while True:
         print_menu()
-        choice = input("请选择操作 (0-7): ").strip()
+        choice = input("请选择操作 (0-9): ").strip()
 
         if choice == "0":
             print("感谢使用，再见！")
@@ -200,6 +201,22 @@ def main():
             print(f"\n--- 搜索结果 (共 {len(todos)} 项) ---")
             for todo in todos:
                 print_todo(todo)
+
+        elif choice == "9":
+            try:
+                todo_id = int(input("请输入要编辑的事项ID: ").strip())
+                todo = manager.update_todo(
+                    todo_id,
+                    title=input("新标题 (留空不修改): ").strip() or None,
+                    description=input("新描述 (留空不修改): ").strip() or None,
+                    priority=input("新优先级 high/medium/low (留空不修改): ").strip() or None,
+                )
+                if todo:
+                    print(f"\n✓ 事项 {todo_id} 已更新！")
+                else:
+                    print(f"\n✗ 未找到 ID 为 {todo_id} 的事项")
+            except ValueError:
+                print("请输入有效的数字ID！")
 
         else:
             print("无效选择，请重试！")
