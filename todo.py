@@ -75,6 +75,15 @@ class TodoManager:
                 return todo
         return None
 
+    def search_todos(self, keyword: str) -> List[Dict]:
+        keyword = keyword.lower()
+        results = []
+        for todo in self.todos:
+            if (keyword in todo["title"].lower()
+                    or keyword in todo["description"].lower()):
+                results.append(todo)
+        return results
+
     def get_statistics(self) -> Dict:
         total = len(self.todos)
         completed = sum(1 for t in self.todos if t["completed"])
@@ -98,6 +107,7 @@ def print_menu():
     print("  5. 标记事项完成")
     print("  6. 删除事项")
     print("  7. 查看统计")
+    print("  8. 搜索待办事项")
     print("  0. 退出")
     print("=" * 40)
 
@@ -180,6 +190,16 @@ def main():
             print(f"  已完成: {stats['completed']} 项")
             print(f"  待完成: {stats['pending']} 项")
             print(f"  完成率: {stats['completion_rate']}")
+
+        elif choice == "8":
+            keyword = input("请输入搜索关键词: ").strip()
+            if not keyword:
+                print("关键词不能为空！")
+                continue
+            todos = manager.search_todos(keyword)
+            print(f"\n--- 搜索结果 (共 {len(todos)} 项) ---")
+            for todo in todos:
+                print_todo(todo)
 
         else:
             print("无效选择，请重试！")
